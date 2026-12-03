@@ -48,7 +48,7 @@ class Actif:
 
 @dataclass(frozen=True)
 class LoiRachat:
-    forme: str = "logistique"          # "logistique" ou "paliers"
+    forme: str = "paliers"             # "paliers" (retenue) ou "logistique"
     lambda_max: float = 0.30
     struct_base: float = 0.03
     struct_bosse: float = 0.03
@@ -59,6 +59,8 @@ class LoiRachat:
     log_inflexion: float = 0.015       # Delta_0
     paliers_deltas: tuple = (0.0, 0.01, 0.03, 0.04)
     paliers_taux: tuple = (0.0, 0.02, 0.10, 0.15)
+    facteur_struct: float = 1.0        # sensibilités
+    facteur_conj: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -109,7 +111,8 @@ PARAMETRES = {
     "lambda_struct": FicheParametre("3 %, relèvement de 3 points centré sur 8 ans", _I,
         "Relèvement lié à l'échéance fiscale : hypothèse à vérifier."),
     "lambda_logistique": FicheParametre("L = 15 %, k = 150, Delta_0 = 1,5 %", _I,
-        "Comparé à la loi par paliers ACPR (QIS5) à l'étape 2."),
+        "Forme comparée puis écartée : plus éloignée de la loi ACPR Moy aux petits écarts."),
     "lambda_paliers": FicheParametre("0, 2 %, 10 %, 15 % aux écarts 0, 1, 3, 4 %", _I,
-        "Comparé à la loi par paliers ACPR (QIS5) à l'étape 2."),
+        "Forme retenue : seuils lisibles, monotone, continue, entre les lois ACPR Min et Max "
+        "(QIS5) jusqu'à un écart de 4 %, et plus proche de la loi Moy que la logistique au central."),
 }
