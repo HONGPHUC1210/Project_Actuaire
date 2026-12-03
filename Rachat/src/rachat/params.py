@@ -114,5 +114,6 @@ PARAMETRES = {
         "Forme comparée puis écartée : plus éloignée de la loi ACPR Moy aux petits écarts."),
     "lambda_paliers": FicheParametre("0, 2 %, 10 %, 15 % aux écarts 0, 1, 3, 4 %", _I,
         "Forme retenue : seuils lisibles, monotone, continue, entre les lois ACPR Min et Max "
-        "(QIS5) jusqu'à un écart de 4 %, et plus proche de la loi Moy que la logistique au central."),
+        "(QIS5) jusqu'à un écart de 5 %. Écart absolu moyen à la loi Moy de 0,95 point sur "
+        "les écarts 0 à 2 % (logistique 2,27), mais un peu supérieur sur 0 à 4 % (2,85 contre 2,56)."),
 }
