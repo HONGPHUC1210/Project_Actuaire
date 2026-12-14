@@ -7,6 +7,9 @@ Quy ước nhãn cho mọi con số trong dự án:
 - ILLUSTRATIF: mình tự đặt để chạy mô hình, không phải số thật.
 - DÉRIVÉ: suy ra từ số khác.
 - À VÉRIFIER: chưa kiểm tra xong.
+- À TRANCHER: điểm còn mở, đang dùng giá trị mặc định.
+- LOGIQUE: bắt buộc về logic nhưng chưa đọc được nguyên văn trong nguồn.
+- ISSU DE LA LITTÉRATURE: lấy từ công trình nghiên cứu, không phải văn bản quy định.
 
 ## 1. Dự án trả lời câu hỏi gì
 
@@ -184,6 +187,17 @@ Với cas central, luật basse: PVFP khoảng 3 259 €, tức 3,26 % của $P_
 
 **Point mort** (điểm hòa vốn): GMF bỏ ra chi phí thu nhận hợp đồng $K_0$ (hoa hồng, chi phí mở hồ sơ). Mình đặt $K_0 = 4\,\%$ của $P_0$ (ILLUSTRATIF, À TRANCHER), trong khi phí nạp thu 3 %, nên khoản bỏ ra ròng ban đầu là 1 000 €. Point mort là năm đầu tiên tổng marge đã chiết khấu vượt 1 000 €. Với số minh họa: khoảng cuối năm thứ 6 (luật basse) và cuối năm thứ 7 (luật haute). Nếu không có $K_0$, hợp đồng sinh lãi ngay năm 0, point mort tầm thường.
 
+**Đọc kết quả cas central:**
+
+| | Luật basse | Luật haute |
+|---|---|---|
+| PVFP (chỉ tính marge) | 3 259 € | 1 966 € |
+| PVFP trừ khoản bỏ ra ròng 1 000 € | 2 259 € | 966 € |
+| PVFP cộng frais d'entrée, nếu không có $K_0$ | 6 259 € | 4 966 € |
+| Point mort | cuối năm 6 | cuối năm 7 |
+
+**Cẩn thận với point mort:** định nghĩa "năm đầu tiên vượt 1 000 €" chỉ đúng nếu sau đó marge vẫn dương. Ở kịch bản −250 pb với $g = 1\,\%$, marge lũy kế vượt 1 000 € ở năm 6, rồi sàn bảo đảm bắt đầu tốn tiền (từ $t = 9$) và PVFP cuối cùng là **−468 €**.
+
 ### Step 6: Best Estimate
 
 **Làm gì:** tính giá trị hiện tại của mọi khoản GMF phải trả cho khách (tử vong, rút tiền, và số dư cuối kỳ).
@@ -208,6 +222,48 @@ Kết quả cần có: bảng PVFP theo kịch bản, biểu đồ tornado (xế
 
 Thứ bạn nên thấy: PVFP nhạy nhất với **$e$ và $c$** (đổi 0,1 điểm làm PVFP đổi khoảng 1 600 €, vì marge $c - e$ chỉ có 0,2 %), sau đó mới đến **vị trí trong tunnel ACPR** (3 259 € xuống 1 966 € khi đổi từ basse sang haute). $g$ không ảnh hưởng ở cas central.
 
+**PVFP theo kịch bản lãi suất** (chiết khấu phẳng 3,2 %):
+
+| Kịch bản | Luật basse | Luật haute |
+|---|---|---|
+| Trung tâm | 3 259 € | 1 966 € |
+| +100 pb | 3 463 € | 1 440 € |
+| −100 pb | 3 077 € | 2 545 € |
+| +200 pb | 3 643 € | 1 086 € |
+| −250 pb | 3 000 € | 2 622 € |
+| +200 pb tăng dần | 3 641 € | 1 175 € |
+
+Đọc bảng: với luật haute, lãi tăng thì khách rút nhiều và PVFP giảm, lãi giảm thì ngược lại. Với luật basse, khách gần như không phản ứng nên chiều lại khác.
+
+**Cách chiết khấu làm đổi kết luận.** Nếu chiết khấu theo lãi của kịch bản thay vì 3,2 % cố định, luật basse cho: +200 pb 2 922 € (thấp hơn trung tâm), −250 pb 3 921 € (cao hơn trung tâm). Khi trình bày luôn phải nói rõ đang chiết khấu kiểu nào.
+
+**Độ nhạy quanh cas central** (luật basse, PVFP gốc 3 259 €):
+
+| Giả định đổi | PVFP | Chênh |
+|---|---|---|
+| $e$ = 0,2 % / 0,4 % | 4 889 € / 1 630 € | +1 630 / −1 630 |
+| $c$ = 0,6 % / 0,4 % | 4 836 € / 1 647 € | +1 577 / −1 612 |
+| Luật haute | 1 966 € | −1 294 |
+| Horizon 50 / 70 năm | 3 632 € / 3 638 € | +373 / +378 |
+| $\lambda^{struct}$ = 2,25 % / 3,75 % | 3 559 € / 2 994 € | +300 / −265 |
+| Bảng TF / TH 00-02 | 3 332 € / 3 086 € | +73 / −173 |
+| $D$ = 5 / 12 | 3 259 € | 0 |
+| $g$ = 0,5 % / 1 % | 3 259 € | 0 |
+
+$D$ và $g$ bằng 0 ở trung tâm không có nghĩa là chúng vô dụng: thị trường phẳng thì $y_t$ không đổi. Chúng chỉ tác động sau một cú sốc.
+
+**Vai trò của $D$ sau cú sốc** (PVFP):
+
+| $D$ | +200 pb basse | +200 pb haute | −250 pb basse | −250 pb haute |
+|---|---|---|---|---|
+| 5 năm | 3 780 € | 1 305 € | 2 842 € | 2 353 € |
+| 8 năm | 3 643 € | 1 086 € | 3 000 € | 2 622 € |
+| 12 năm | 3 507 € | 966 € | 3 186 € | 2 820 € |
+
+$D$ càng lớn, danh mục đổi càng chậm: bất lợi khi lãi tăng, có lợi khi lãi giảm.
+
+**Vai trò của $g$ khi lãi giảm 250 pb** (luật basse): $g = 0$ cho 3 000 €, $g = 0{,}5\,\%$ cho 2 497 € (tốn từ $t = 16$), $g = 1\,\%$ cho −468 € (tốn từ $t = 9$).
+
 ### Step 8: Kiểm tra mô hình
 
 **Làm gì:** chứng minh mô hình không tự mâu thuẫn trước khi tin vào kết quả.
@@ -215,6 +271,21 @@ Thứ bạn nên thấy: PVFP nhạy nhất với **$e$ và $c$** (đổi 0,1 đ
 Các kiểm tra chính: cân đối PM mỗi năm, $PM_0$ đúng bằng phí nạp ròng, các trường hợp biên (lãi ghi bằng lợi suất và $e = 0$ thì marge bằng 0), luật rachat liên tục và đơn điệu, một cách tính độc lập cho cùng kết quả (hai lần cài đặt khớp nhau), đối chiếu giá trị recette, và kiểm tra horizon.
 
 **Kiểm tra horizon sẽ báo FAIL, và đó là điều cần hiểu chứ không cần giấu.** Quy tắc tham chiếu là sau 30 năm PM còn dưới 10 % của $PM_0$. Với $\lambda^{struct} = 3\,\%$ cố định, ở cas central PM còn khoảng 58,8 % (luật basse) hoặc 12,0 % (luật haute); với $q$ cố định 0,2 % là 84 % và 17 %. Nghĩa là cắt ở 30 năm bỏ sót phần marge tương lai trên số tiền còn lại, nên PVFP bị **đánh giá thấp** do cắt cụt. Cách xử lý đúng là nói rõ và vẽ PVFP theo horizon 10, 20, 30, 50, 70 năm để thấy mức hội tụ.
+
+**Kết quả:** 34 contrôles, **30 PASS và 4 FAIL**. Cả 4 FAIL đều là kiểm tra horizon (2 luật, 2 giả định tử vong). Ngoài ra có 36 kiểm tra nhỏ ở Step 1 đến 6, đều PASS.
+
+11 nhóm kiểm tra: (1) $PM_0$; (2) cân đối PM; (3) trường hợp biên; (4) TMG không hoạt động thì marge bằng $PM\,(c - e)$; (5) công thức đóng của $y_t$; (6) luật rachat; (7) tử vong tăng theo tuổi; (8) cài đặt độc lập bằng vòng lặp Python; (9) đồng nhất thức PVFP và BE; (10) giá trị recette; (11) horizon.
+
+**PVFP theo horizon** (cas central):
+
+| $T$ | 10 | 20 | 30 | 50 | 70 |
+|---|---|---|---|---|---|
+| Luật basse | 1 588 € | 2 633 € | 3 259 € | 3 632 € | 3 638 € |
+| PM còn lại | 92,2 % | 79,8 % | 58,8 % | 4,6 % | 0,0 % |
+| Luật haute | 1 287 € | 1 788 € | 1 966 € | 2 024 € | 2 024 € |
+| PM còn lại | 54,3 % | 27,7 % | 12,0 % | 0,3 % | 0,0 % |
+
+Từ khoảng 50 năm PVFP gần như không tăng nữa. Cắt ở 30 năm thiếu khoảng 10 % (basse) và 3 % (haute) so với 70 năm.
 
 ### Step 9: Kết quả cuối và phân tích
 
@@ -225,6 +296,19 @@ Nội dung: bảng tóm tắt cas central, bảng so sánh kịch bản, 3 đế
 **Kết luận được:** cơ chế. Lãi suất tăng thì khách rút nhiều hơn, nhưng PVFP tăng hay giảm còn tùy luật rachat và cách chiết khấu: với +200 pb và chiết khấu phẳng, luật basse cho PVFP tăng 383 €, luật haute giảm 880 €; chiết khấu theo lãi của kịch bản thì luật basse cũng giảm (337 €). Sàn $g = 0$ không tốn gì trong các kịch bản đã thử. Trong các giả định về hành vi, vị trí tunnel là nhạy nhất.
 
 **Kết luận không được:** lợi nhuận thật của GMF trên Altinéo, vì $e$, $\lambda^{struct}$, mortality và $y_0$ đều là giả định hoặc suy ra.
+
+**Bảng tóm tắt cas central:**
+
+| | Luật basse | Luật haute |
+|---|---|---|
+| $PM_0$ | 97 000 € | 97 000 € |
+| PVFP (30 năm) | 3 259 € | 1 966 € |
+| Marge de profit | 3,26 % | 1,97 % |
+| Point mort | cuối năm 6 | cuối năm 7 |
+| Best Estimate | 88 852 € | 92 086 € |
+| $PM_{30} / PM_0$ | 58,8 % | 12,0 % |
+
+**Câu trả lời ngắn cho câu hỏi của dự án** (để trình bày miệng): trên trường hợp minh họa, hợp đồng 100 000 € tạo ra PVFP khoảng 2 000 đến 3 300 € tùy hành vi rút tiền. Lợi nhuận mỏng vì marge $c - e$ chỉ 0,2 %, nên nhạy nhất với phí; kế đến là luật rachat. Chiều tác động của lãi suất phụ thuộc vào giả định hành vi và cách chiết khấu.
 
 ## 5. Bảng thuật ngữ
 
@@ -258,6 +342,29 @@ Mỗi section trong notebook có cùng khung:
 
 Gợi ý: đọc mục tương ứng trong tài liệu này, đọc phần But và Méthode trong notebook, bỏ qua code ở lần đọc đầu, rồi đọc Lecture des résultats. Chỉ mở code khi muốn biết một con số được tính ra thế nào.
 
+**Các file trong dự án:**
+
+| File | Nội dung |
+|---|---|
+| `notebooks/projetrachat_altineo.ipynb` | Toàn bộ mô hình, tự chạy, không import code ngoài |
+| `outputs/projetrachat_altineo.html` | Notebook đã chạy, mở bằng trình duyệt |
+| `outputs/scenarios.csv` | Bảng số của các kịch bản và độ nhạy |
+| `outputs/projection_5_ans.csv` | 5 năm đầu, để kiểm tra lại bằng Excel |
+| `data/raw/` | Bảng tử vong và đường cong EIOPA (EIOPA chưa dùng) |
+| `docs/PRD_Etude_Rentabilite_Epargne_Euros.md`, `docs/sources.md` | Tài liệu tiếng Pháp và nguồn |
+
+**Cách chạy lại** (PowerShell, trong thư mục `Rachat`):
+
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m jupyter nbconvert --to notebook --execute --inplace notebooks/projetrachat_altineo.ipynb
+python -m jupyter nbconvert --to html --output-dir outputs notebooks/projetrachat_altineo.ipynb
+```
+
+Phải kích hoạt `venv` trước, nếu không notebook có thể chạy bằng Python chung của máy. Trong VS Code thì chọn kernel là Python của `venv`.
+
 ## 7. Điều còn mở
 
 Đây là các quyết định chưa chốt, mô hình đang dùng giá trị mặc định:
@@ -267,6 +374,7 @@ Gợi ý: đọc mục tương ứng trong tài liệu này, đọc phần But v
 - Nguồn bảng tử vong TH/TF (hiện dùng luật minh họa).
 - Kiểm tra bằng mắt sáu tham số luật ACPR ở trang 6 ONC 2013.
 - Đọc notice đầy đủ của Altinéo: "Taux de rendement net au 31 décembre", "Disponibilité de l'épargne", "Valeur de rachat au terme de chacune des 8 premières années".
+- Chọn horizon: 30 năm (hiện tại, bị cắt cụt) hay 50 năm.
 
 ## 8. Tự kiểm tra mức hiểu
 
@@ -280,3 +388,15 @@ Sau khi đọc xong, bạn nên trả lời được mà không cần nhìn:
 7. Vì sao kết quả của dự án nói về cơ chế chứ không phải lợi nhuận thật của GMF?
 
 Bài tập tính tay: luật haute, $\Delta = -3\,\%$, $\lambda^{struct} = 3\,\%$ thì $\lambda$ bằng bao nhiêu? (Gợi ý: nằm ở đoạn 2, và kết quả sẽ khớp với mô hình ở Step 4.)
+
+### Đáp án (tự trả lời trước khi đọc)
+
+1. Mô hình đặt $r_t = \max(g,\ y_t - c)$; sàn không hoạt động nên $r = y - c$. Thị trường phẳng thì $y = m$, nên $\Delta = -c = -0{,}5\,\%$.
+2. Rachat mỗi năm 3 % đến hơn 25 %, tử vong ở tuổi 50 chỉ khoảng 0,3 %. Đổi $\lambda^{struct}$ 25 % làm PVFP đổi khoảng 300 €, đổi bảng tử vong chỉ 73 đến 173 €.
+3. Ở $\Delta_1 = -2{,}25\,\%$, luật basse vừa ra khỏi vùng chết (bắt đầu từ −2 %), luật haute đã ở sâu trong đoạn tăng (bắt đầu từ 0) và có mức tối đa gấp đôi.
+4. Vì $y_t - c$ vẫn dương trong mọi kịch bản đã thử (lợi suất actif giảm chậm), nên sàn 0 % không bao giờ chạm.
+5. Vì còn nhiều PM chưa rút ở năm 30, và marge sinh ra trên số đó sau năm 30 bị bỏ qua.
+6. SOURCÉ (theo lần đọc lại ONC): cấu trúc RS + RC, phụ thuộc vào chênh taux servi và taux attendu, vùng chết và bão hòa. LOGIQUE: chặn trong [0, 1]. Lấy từ Rozes: dạng đường gấp khúc. À VÉRIFIER: sáu số của mỗi luật.
+7. Vì $e$, $\lambda^{struct}$, tử vong, $K_0$ là giả định, $y_0$ là số suy ra, và PB, PPB, moins-values chưa được mô hình hóa.
+
+Bài tập: $RC = 40\,\% \times \frac{-3 - 0}{-4 - 0} = 30\,\%$, nên $\lambda = 3\,\% + 30\,\% = 33\,\%$.
