@@ -84,7 +84,7 @@ Các số chính của cas central:
 - $y_0 = 3{,}2\,\%$ (DÉRIVÉ): GMF công bố $r = 2{,}70\,\%$, với $g = 0$ sàn không hoạt động nên $r = y - c$, suy ra $y = 2{,}70 + 0{,}50 = 3{,}20\,\%$. Đây là ước lượng nhất quán với số đã công bố, không phải số công bố.
 - $e = 0{,}3\,\%$: chi phí thực GMF bỏ ra (quản trị, hệ thống, xử lý hồ sơ). Khác với $c$ là phí GMF **thu** của khách. Số thật là dữ liệu nội bộ, nên ILLUSTRATIF.
 - $\lambda^{struct} = 3\,\%$ (ILLUSTRATIF), luật rachat ACPR (xem Step 4).
-- $q_{x+t}$: tử vong theo tuổi, bảng TH/TF hoặc luật Gompertz-Makeham minh họa.
+- $q_{x+t}$: tử vong theo tuổi. Mặc định là luật Gompertz-Makeham minh họa, bảng TH/TF 00-02 dùng làm độ nhạy.
 - Horizon $T = 30$ năm.
 
 **Model point:** một hợp đồng đại diện cho cả nhóm hợp đồng giống nhau, mang theo tổng số tiền của nhóm. V1 dùng một model point cho dễ hiểu.
@@ -150,7 +150,7 @@ $$\lambda_t = \min\big(1,\ \max(0,\ \lambda^{struct} + \lambda^{conj}(\Delta_t))
 - Luật basse: $RC = 20\,\% \cdot \frac{-2{,}25 + 2}{-6 + 2} = 1{,}25\,\%$, nên $\lambda = 3\,\% + 1{,}25\,\% = 4{,}25\,\%$.
 - Luật haute: $RC = 40\,\% \cdot \frac{-2{,}25}{-4} = 22{,}5\,\%$, nên $\lambda = 25{,}5\,\%$.
 
-Cùng một kịch bản, một luật cho khoảng 4 % khách rút, luật kia khoảng 25 %. Đó là lý do chọn vị trí trong tunnel là quyết định lớn nhất của dự án.
+Cùng một kịch bản, một luật cho khoảng 4 % khách rút, luật kia khoảng 25 %. Đó là lý do chọn vị trí trong tunnel là quyết định lớn nhất trong các giả định về hành vi (về PVFP thì $e$ và $c$ còn tác động mạnh hơn, xem Step 7).
 
 **Trạng thái nguồn của luật này (trung thực về cái gì chắc, cái gì chưa):**
 - Cấu trúc cộng $\lambda = RS + RC$: ACPR (ONC 2013, mục 2.4) nói rõ. SOURCÉ.
@@ -180,7 +180,7 @@ Marge sur frais là phần GMF giữ lại sau khi trừ chi phí thật. Chi ph
 
 $$PVFP = \sum_t v_{t+1}\,Marge_t, \qquad \text{marge de profit} = PVFP / P_0$$
 
-Với cas central, luật basse: PVFP khoảng 3 457 €, tức 3,46 % của $P_0$.
+Với cas central, luật basse: PVFP khoảng 3 259 €, tức 3,26 % của $P_0$. Con số 3 457 € là giá trị recette, tính với $q$ cố định 0,2 %.
 
 **Point mort** (điểm hòa vốn): GMF bỏ ra chi phí thu nhận hợp đồng $K_0$ (hoa hồng, chi phí mở hồ sơ). Mình đặt $K_0 = 4\,\%$ của $P_0$ (ILLUSTRATIF, À TRANCHER), trong khi phí nạp thu 3 %, nên khoản bỏ ra ròng ban đầu là 1 000 €. Point mort là năm đầu tiên tổng marge đã chiết khấu vượt 1 000 €. Với số minh họa: khoảng cuối năm thứ 6 (luật basse) và cuối năm thứ 7 (luật haute). Nếu không có $K_0$, hợp đồng sinh lãi ngay năm 0, point mort tầm thường.
 
@@ -190,8 +190,8 @@ Với cas central, luật basse: PVFP khoảng 3 457 €, tức 3,46 % của $P_
 
 $$BE = \sum_t v_{t+1}\,(Deces_t + Rachat_t) + v_T\,PM_T$$
 
-- Ở cas central: BE khoảng 88 358 € (luật basse) so với $PM_0 = 97\,000$ €.
-- **Kiểm tra thú vị:** khi chiết khấu bằng đúng $y$ (cas phẳng), $PM_0 - BE$ bằng giá trị hiện tại của phí $c \cdot PM_t$. Vì marge sur frais là $(c - e)/c$ của phần đó, nên $PVFP = \frac{c - e}{c} \times (PM_0 - BE) = 0{,}4 \times 8\,642 \approx 3\,457$. Hai cách tính độc lập ra cùng một số, nên là phép thử mô hình.
+- Ở cas central: BE khoảng 88 852 € (luật basse) so với $PM_0 = 97\,000$ €.
+- **Kiểm tra thú vị:** khi chiết khấu bằng đúng $y$ (cas phẳng), $PM_0 - BE$ bằng giá trị hiện tại của phí $c \cdot PM_t$. Vì marge sur frais là $(c - e)/c$ của phần đó, nên $PVFP = \frac{c - e}{c} \times (PM_0 - BE) = 0{,}4 \times 8\,148 \approx 3\,259$. Hai cách tính độc lập ra cùng một số, nên là phép thử mô hình.
 - BE ở đây chỉ là chỉ số nhất quán trên một trường hợp minh họa. Không có marge de risque, không có TVOG (valeur temps des options), không phải số quy định.
 
 ### Step 7: Kịch bản và độ nhạy
@@ -206,15 +206,15 @@ $$BE = \sum_t v_{t+1}\,(Deces_t + Rachat_t) + v_T\,PM_T$$
 
 Kết quả cần có: bảng PVFP theo kịch bản, biểu đồ tornado (xếp hạng độ nhạy), biểu đồ quỹ đạo $\lambda_t$ và $PM_t$.
 
-Thứ bạn nên thấy: PVFP nhạy nhất với **vị trí trong tunnel ACPR** (3,46 % xuống 2,03 % khi đổi từ basse sang haute), còn $g = 0$ gần như không ảnh hưởng ở cas central.
+Thứ bạn nên thấy: PVFP nhạy nhất với **$e$ và $c$** (đổi 0,1 điểm làm PVFP đổi khoảng 1 600 €, vì marge $c - e$ chỉ có 0,2 %), sau đó mới đến **vị trí trong tunnel ACPR** (3 259 € xuống 1 966 € khi đổi từ basse sang haute). $g$ không ảnh hưởng ở cas central.
 
 ### Step 8: Kiểm tra mô hình
 
 **Làm gì:** chứng minh mô hình không tự mâu thuẫn trước khi tin vào kết quả.
 
-Các kiểm tra chính: cân đối PM mỗi năm, $PM_0$ đúng bằng phí nạp ròng, các trường hợp biên (lãi ghi bằng lợi suất thì marge bằng 0), luật rachat liên tục và đơn điệu, một cách tính độc lập cho cùng kết quả (hai lần cài đặt khớp nhau), đối chiếu giá trị recette, và kiểm tra horizon.
+Các kiểm tra chính: cân đối PM mỗi năm, $PM_0$ đúng bằng phí nạp ròng, các trường hợp biên (lãi ghi bằng lợi suất và $e = 0$ thì marge bằng 0), luật rachat liên tục và đơn điệu, một cách tính độc lập cho cùng kết quả (hai lần cài đặt khớp nhau), đối chiếu giá trị recette, và kiểm tra horizon.
 
-**Kiểm tra horizon sẽ báo FAIL, và đó là điều cần hiểu chứ không cần giấu.** Quy tắc tham chiếu là sau 30 năm PM còn dưới 10 % của $PM_0$. Với $\lambda^{struct} = 3\,\%$ cố định, PM còn khoảng 84 % (luật basse) hoặc khoảng 17 % (luật haute). Nghĩa là cắt ở 30 năm bỏ sót phần marge tương lai trên số tiền còn lại, nên PVFP bị **đánh giá thấp** do cắt cụt. Cách xử lý đúng là nói rõ và vẽ PVFP theo horizon 10, 20, 30, 50, 70 năm để thấy mức hội tụ.
+**Kiểm tra horizon sẽ báo FAIL, và đó là điều cần hiểu chứ không cần giấu.** Quy tắc tham chiếu là sau 30 năm PM còn dưới 10 % của $PM_0$. Với $\lambda^{struct} = 3\,\%$ cố định, ở cas central PM còn khoảng 58,8 % (luật basse) hoặc 12,0 % (luật haute); với $q$ cố định 0,2 % là 84 % và 17 %. Nghĩa là cắt ở 30 năm bỏ sót phần marge tương lai trên số tiền còn lại, nên PVFP bị **đánh giá thấp** do cắt cụt. Cách xử lý đúng là nói rõ và vẽ PVFP theo horizon 10, 20, 30, 50, 70 năm để thấy mức hội tụ.
 
 ### Step 9: Kết quả cuối và phân tích
 
@@ -222,7 +222,7 @@ Các kiểm tra chính: cân đối PM mỗi năm, $PM_0$ đúng bằng phí n�
 
 Nội dung: bảng tóm tắt cas central, bảng so sánh kịch bản, 3 đến 4 biểu đồ chính, và phân tích gồm bảy ý: nguồn gốc của marge, effet de ciseau, vị trí trong tunnel, vai trò của sàn $g$, horizon, các giới hạn, và điều có thể và không thể kết luận.
 
-**Kết luận được:** cơ chế (lãi suất tăng thì khách rút nhiều hơn thì PVFP giảm; sàn $g = 0$ gần như miễn phí ở lãi suất hiện nay; vị trí tunnel là giả định nhạy nhất).
+**Kết luận được:** cơ chế. Lãi suất tăng thì khách rút nhiều hơn, nhưng PVFP tăng hay giảm còn tùy luật rachat và cách chiết khấu: với +200 pb và chiết khấu phẳng, luật basse cho PVFP tăng 383 €, luật haute giảm 880 €; chiết khấu theo lãi của kịch bản thì luật basse cũng giảm (337 €). Sàn $g = 0$ không tốn gì trong các kịch bản đã thử. Trong các giả định về hành vi, vị trí tunnel là nhạy nhất.
 
 **Kết luận không được:** lợi nhuận thật của GMF trên Altinéo, vì $e$, $\lambda^{struct}$, mortality và $y_0$ đều là giả định hoặc suy ra.
 
@@ -274,7 +274,7 @@ Sau khi đọc xong, bạn nên trả lời được mà không cần nhìn:
 1. Vì sao $r_t$ thấp hơn $y_t$ đúng $c$, và hệ quả cho $\Delta$ ở thị trường phẳng?
 2. Vì sao $\lambda$ ảnh hưởng PVFP nhiều hơn $q$?
 3. Vì sao cùng kịch bản +200 pb luật basse và haute cho PVFP rất khác nhau?
-4. Vì sao PVFP với $g = 0$ gần như không đổi khi lãi suất giảm?
+4. Vì sao sàn $g = 0$ không tốn gì kể cả khi lãi suất giảm?
 5. Vì sao cắt horizon ở 30 năm làm PVFP bị đánh giá thấp?
 6. Điều gì trong luật rachat là SOURCÉ, điều gì chỉ là hợp lý, điều gì cần kiểm tra?
 7. Vì sao kết quả của dự án nói về cơ chế chứ không phải lợi nhuận thật của GMF?
